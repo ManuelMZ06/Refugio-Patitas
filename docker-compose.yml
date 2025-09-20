@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  app:
+    build: ./web
+    container_name: refugio_app
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web:/var/www/html
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: refugio_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: refugio
+      MYSQL_USER: refugio_user
+      MYSQL_PASSWORD: refugio_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  db_data:
